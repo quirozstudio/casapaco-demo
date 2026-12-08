@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /previews/
+Disallow: /casapaco.zip
+Disallow: /.codex-attachments/
+Disallow: /legal/
 
 Sitemap: https://casapacopamplona.com/sitemap.xml

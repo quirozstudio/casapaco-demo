@@ -5,6 +5,7 @@ const reveals=document.querySelectorAll('.reveal');
 if('IntersectionObserver'in window){const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target)}}),{threshold:.15});reveals.forEach(el=>revealObserver.observe(el))}else reveals.forEach(el=>el.classList.add('is-visible'));
 
 const categoryNav=document.querySelector('.category-nav');
+if(categoryNav){
 const categoryLinks=[...categoryNav.querySelectorAll('a')];
 const categories=categoryLinks.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
 const categoryProgress=document.querySelector('#categoryProgress');
@@ -71,3 +72,4 @@ showCategory(initialCategory);
 let initialTarget=null;
 try{initialTarget=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch(e){}
 if(initialTarget){const scrollTarget=initialTarget.classList.contains('menu-category')?document.querySelector('#carta'):initialTarget;requestAnimationFrame(()=>setTimeout(()=>scrollTarget.scrollIntoView({behavior:'auto',block:'start'}),180))}
+}
