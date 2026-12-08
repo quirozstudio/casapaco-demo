@@ -73,3 +73,19 @@ let initialTarget=null;
 try{initialTarget=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch(e){}
 if(initialTarget){const scrollTarget=initialTarget.classList.contains('menu-category')?document.querySelector('#carta'):initialTarget;requestAnimationFrame(()=>setTimeout(()=>scrollTarget.scrollIntoView({behavior:'auto',block:'start'}),180))}
 }
+
+const reviewsCarousel=document.querySelector('[data-reviews-carousel]');
+if(reviewsCarousel){
+const reviewSlides=[...reviewsCarousel.querySelectorAll('[data-review-slide]')];
+const reviewPrevious=reviewsCarousel.querySelector('[data-review-prev]');
+const reviewNext=reviewsCarousel.querySelector('[data-review-next]');
+const reviewCount=reviewsCarousel.querySelector('[data-review-count]');
+let reviewIndex=0,reviewTimer;
+const reducedReviews=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const renderReview=()=>{reviewSlides.forEach((slide,index)=>{const active=index===reviewIndex;slide.hidden=!active;slide.setAttribute('aria-hidden',String(!active))});if(reviewCount)reviewCount.textContent=`${String(reviewIndex+1).padStart(2,'0')} / ${String(reviewSlides.length).padStart(2,'0')}`};
+const advanceReview=step=>{reviewIndex=(reviewIndex+step+reviewSlides.length)%reviewSlides.length;renderReview()};
+reviewPrevious?.addEventListener('click',()=>advanceReview(-1));
+reviewNext?.addEventListener('click',()=>advanceReview(1));
+if(!reducedReviews&&reviewSlides.length>1){const startTimer=()=>{reviewTimer=window.setInterval(()=>advanceReview(1),7000)};const stopTimer=()=>window.clearInterval(reviewTimer);reviewsCarousel.addEventListener('mouseenter',stopTimer);reviewsCarousel.addEventListener('mouseleave',startTimer);reviewsCarousel.addEventListener('focusin',stopTimer);reviewsCarousel.addEventListener('focusout',event=>{if(!reviewsCarousel.contains(event.relatedTarget))startTimer()});startTimer()}
+renderReview();
+}

@@ -29,6 +29,12 @@
 @media(max-width:799px){.site-header--inner{position:sticky;top:0;z-index:30;gap:8px;padding-inline:12px}.site-header--inner .brand{min-width:0;gap:7px}.site-header--inner .brand span{display:none}.site-header--inner .brand img{width:42px;height:42px;object-fit:contain}.site-header--inner nav{display:flex;min-width:0;gap:10px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}.site-header--inner nav::-webkit-scrollbar{display:none}.site-header--inner nav a{font-size:.66rem}.site-header--inner nav a:nth-child(3){display:none}.site-header--inner .header-call{flex:0 0 auto;font-size:.66rem;white-space:nowrap}.catalog-intro,.menu-card,.contact-grid,.groups-page{display:block}.catalog-intro h2{margin-bottom:24px}.menu-card__image{margin-top:25px}.pdf-link,.data-note--small{display:block;margin-top:15px}.contact-grid iframe{margin-top:46px;min-height:380px}.groups-list{margin-top:40px}.inner-call{position:static;display:block;width:max-content;margin:0 14px 20px auto}.inner-footer{padding-bottom:42px}}
 @media(max-width:520px){.inner-hero{padding:68px 18px 62px}.inner-hero h1{font-size:clamp(3.6rem,17vw,5.3rem)}.inner-actions{align-items:flex-start;flex-direction:column;gap:16px}.catalog-page,.menu-cards,.contact-grid,.groups-page{padding:70px 18px}.notice-section{margin-inline:18px;margin-bottom:70px}.dish-row{grid-template-columns:minmax(0,1fr) auto}.inner-footer{padding-left:18px;padding-right:18px}}
 
+/* CTA de reserva persistente tambien en las paginas interiores */
+body:has(.inner-call){padding-bottom:82px}
+.inner-call{position:fixed!important;right:14px;bottom:14px;z-index:60;display:block;width:max-content;margin:0;padding:14px 18px 14px 42px;background:var(--red);color:#fff;font-size:.76rem;font-weight:700;text-decoration:none;box-shadow:0 12px 25px rgba(80,13,15,.25)}
+.inner-call::before{content:"";position:absolute;left:10px;top:50%;width:29px;height:25px;background:url('../img/seasonal-corner-garland.png') top right/95px auto no-repeat;transform:translateY(-50%)}
+@media(max-width:799px){.inner-call{left:14px;right:14px;bottom:14px;width:auto!important;margin:0!important;text-align:center;padding-left:42px}}
+
 /* Fase 4 · fotografía real y composición editorial */
 .inner-hero{position:relative;isolation:isolate;border-bottom:1px solid rgba(255,255,255,.12);background-position:center;background-size:cover}
 .inner-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(37,35,31,.5);pointer-events:none}
