@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-labelledby="title desc">
+  <title id="title">Casa Paco Gastrobar</title>
+  <desc id="desc">Sello circular de Casa Paco Gastrobar, Pamplona</desc>
+  <circle cx="320" cy="320" r="304" fill="#F4EFE5" stroke="#702B2B" stroke-width="10"/>
+  <circle cx="320" cy="320" r="277" fill="none" stroke="#424637" stroke-width="3"/>
+  <path d="M174 192h108M358 192h108" fill="none" stroke="#702B2B" stroke-width="4" stroke-linecap="round"/>
+  <text x="320" y="178" fill="#424637" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="6" text-anchor="middle">GASTROBAR</text>
+  <text x="320" y="292" fill="#702B2B" font-family="Georgia, 'Times New Roman', serif" font-size="92" font-weight="700" letter-spacing="3" text-anchor="middle">CASA</text>
+  <text x="320" y="392" fill="#702B2B" font-family="Georgia, 'Times New Roman', serif" font-size="106" font-weight="700" letter-spacing="1" text-anchor="middle">PACO</text>
+  <path d="M222 444h196" fill="none" stroke="#424637" stroke-width="4" stroke-linecap="round"/>
+  <path d="M257 501v-28c0-35 28-63 63-63s63 28 63 63v28" fill="none" stroke="#424637" stroke-width="7" stroke-linecap="round"/>
+  <path d="M252 501h136" fill="none" stroke="#702B2B" stroke-width="7" stroke-linecap="round"/>
+  <text x="320" y="548" fill="#424637" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" letter-spacing="5" text-anchor="middle">PAMPLONA</text>
+</svg>
